@@ -1,50 +1,54 @@
-# SpecToCanvas · 从需求到原型
+# SpecToCanvas
 
-**把业务规则问清楚，做成可编辑原型。规则变了，继续更新同一份。**
+English · [简体中文](README.zh-CN.md)
 
-SpecToCanvas 是面向产品经理的开源原型工作流，在 Codex 中运行。用 BMAD 把角色、权限、状态和例外梳理成可验收的需求，再生成带点击路径的 Penpot 原型。确认过的决定和待办保存在项目里，下次打开新对话可以接着做。
+**Turn product requirements into editable Penpot prototypes and update them as business rules change.**
 
-[快速开始](#快速开始) · [报销案例](#报销案例) · [原型交接](prototype/handoff.md) · [MIT 许可](LICENSE)
+SpecToCanvas is an open-source prototyping workflow for product managers. Use BMAD in Codex to work through roles, permissions, states, and exceptions, then build a clickable prototype in Penpot. Decisions and open questions stay with the project so you can pick up where you left off in a new conversation.
 
-## 快速开始
+[Quick start](#quick-start) · [Expense approval example](#expense-approval-example) · [MIT license](LICENSE)
 
-**1. 安装项目依赖。** 下载项目，在项目根目录运行。需要 Bash、Node.js 22+ 和 uv。安装脚本会校验并安装固定版本的 BMAD 和 Penpot AI Kit。 [安装 uv](https://docs.astral.sh/uv/getting-started/installation/)
+## Quick start
+
+**1. Install the project dependencies.** You need Bash, Node.js 22+, and uv. The setup script verifies and installs pinned versions of BMAD and Penpot AI Kit. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```bash
+git clone https://github.com/asdfgwyd-lab/spec-to-canvas.git
+cd spec-to-canvas
 bash setup.sh
 ```
 
-**2. 打开 Codex 并试跑案例。** 在 Codex 中打开项目目录，发出下面这句话。生成画板前，按官方指南把 Penpot MCP 接入 Codex，在 Penpot 新建一个空白文件，再从 `File → MCP Server → Connect` 连接当前文件。只梳理需求时可以先跳过 Penpot 设置。 [Penpot MCP 指南](https://help.penpot.app/mcp/)
+**2. Open the project folder in Codex and try the sample prompt.** Before generating the prototype, set up Penpot MCP in Codex, open a blank Penpot file, and select `File → MCP Server → Connect`. You can start working through the requirements before connecting Penpot. [Penpot MCP setup](https://help.penpot.app/mcp/)
 
-> 帮我走一遍虚构报销审批案例。先读 `examples/expense-approval/intake.md`，问我会影响审批结果的待确认规则。规则确认后，整理功能和验收场景，再在我打开的 Penpot 文件里生成可编辑原型。
+> Walk me through the sample expense approval workflow. Read `examples/expense-approval/intake.md` and ask me about unresolved rules that affect approval outcomes. Once I confirm them, write the requirements and acceptance scenarios, then build an editable prototype in the Penpot file I have open.
 
-**3. 暂停或继续。** 可以说「先停在这里，记录已确认的规则和下一步」。在同一个项目目录开新对话，说「继续报销审批原型」，Agent 会先读取上次的进度，再接着未完成的步骤。
+**3. Pause and resume.** To pause, ask Codex to save the confirmed decisions and the next step. To resume, open a new conversation in the same project folder and say “Continue the expense approval prototype.”
 
-## 从你手头的材料开始
+## Start with what you have
 
-| 你有 | Agent 和你一起做什么 |
+| Starting point | What SpecToCanvas helps you do |
 | --- | --- |
-| 一个想法或一段口头需求 | 问清角色、状态和例外，确认关键规则，整理功能和验收场景。 |
-| 一份 PRD 或交互稿 | 沿用已有内容，补齐影响操作结果的缺口，再生成可编辑画板、点击连线和演示入口。 |
-| 一份原型和一条新规则 | 有项目关联记录时，按需求编号找出受影响的场景，读取当前画布，再确认更新范围。 |
+| An idea or a rough brief | Clarify who can do what, how states change, and how exceptions are handled. Turn those decisions into requirements and acceptance scenarios. |
+| A PRD or interaction spec | Use the existing spec, resolve gaps that affect outcomes, and build editable boards with clickable paths and starting points. |
+| An existing prototype and a rule change | Use the recorded requirement IDs to find affected scenarios, inspect the current canvas, and confirm which boards and interactions to update. |
 
-BMAD 的需求和 UX 工作流负责提问、记录决定和提示下一步。Penpot AI Kit 负责生成原生画板。SpecToCanvas 把需求编号和画板、交互、验收记录连起来，让每次改动都能找到对应的规则和需要重验的场景。项目文件保存已确认的业务规则。若有人在 Penpot 手改关联对象，Agent 在核对时报告差异，由你决定如何处理。 [查看原型交接](prototype/handoff.md)
+BMAD guides requirements and UX decisions. Penpot AI Kit creates native Penpot boards. SpecToCanvas links requirements to boards, interactions, and acceptance records so you can see what needs to change and what to check again. When someone edits a linked object in Penpot, the next canvas check reports the difference for you to review. [Prototype handoff (Chinese)](prototype/handoff.md)
 
-## 报销案例
+## Expense approval example
 
-财务把新版差旅单的复核门槛从 **¥3,000（含）调整到 ¥4,000（含）**。历史单据沿用首次提交时的规则，退回补票后同样适用。
+Finance raises the review threshold for new travel claims from **¥3,000 to ¥4,000**, inclusive. Older claims keep the rules in effect when they were first submitted, including after a return and resubmission.
 
-| 主管批准的单据 | 变更前 | 变更后 |
+| Claim approved by the manager | Before | After |
 | --- | --- | --- |
-| 新版差旅 ¥3,000 | 财务复核 | 直接待付款 |
-| 新版差旅 ¥4,000 | 财务复核 | 财务复核 |
-| 按 ¥5,000 门槛提交的历史差旅 ¥3,000 | 直接待付款 | 直接待付款 |
+| New travel claim for ¥3,000 | Finance review | Ready for payment |
+| New travel claim for ¥4,000 | Finance review | Finance review |
+| Older travel claim for ¥3,000 under a ¥5,000 threshold | Ready for payment | Ready for payment |
 
-在实机验收中，Agent 从新的 Codex 会话恢复工作，用原需求编号 R3、R4 更新规则与规格，再局部更新同一份 Penpot 文件。新版通过了 11 条路径的画布结构核对，旧单、非差旅等 11 张受保护画板和 4 个演示入口通过了基线对比。新增路径的真人点击结果仍待确认。 [需求样例](examples/expense-approval/requirements.md) · [变更验收记录](examples/expense-approval/acceptance.md#v2-规则变更验收)
+In a live Penpot test, a fresh Codex conversation resumed the work, updated requirements R3 and R4, and changed the relevant parts of the same Penpot file. Structural checks passed for 11 paths. A baseline comparison also passed for 11 boards outside the change scope and four existing flow entry points. Manual click-through of the new paths is pending. [Sample requirements (Chinese)](examples/expense-approval/requirements.md) · [Acceptance record (Chinese)](examples/expense-approval/acceptance.md#v2-规则变更验收)
 
-## 在本地复现
+## Run the local checks
 
-在项目根目录运行测试，并用虚构样例查看 R3 关联的场景。本地关联文件和回执使用模拟数据，可以在没有 Penpot 连接的情况下运行。
+Run the tests and inspect which scenarios are linked to R3. These commands use sample data and work without a Penpot connection.
 
 ```bash
 export PATH="$PWD/.upstream/bin:$PATH"
@@ -52,13 +56,13 @@ node --test test/*.test.mjs
 node prototype/trace.mjs impact examples/expense-approval/requirements.md examples/expense-approval/trace.json R3
 ```
 
-如果已有上游源码归档，可以运行 `bash setup.sh /归档目录`。归档文件名为 `bmad.tar.gz` 和 `penpot-ai-kit.tar.gz`，安装时会核对 SHA-256。
+If you already have the upstream source archives, place `bmad.tar.gz` and `penpot-ai-kit.tar.gz` in the same directory and run `bash setup.sh /path/to/archives`. Setup verifies the SHA-256 hashes.
 
-## 开源许可与致谢
+## License and acknowledgments
 
-本项目的接入代码、文档和虚构案例使用 [MIT 许可](LICENSE)。
+The integration code, documentation, and fictional examples are available under the [MIT license](LICENSE).
 
-- BMAD 提供需求引导、项目记录和跨会话续做机制，项目固定使用 `e435a225`，遵循上游 MIT 许可。 [BMAD 项目](https://github.com/bmad-code-org/BMAD-METHOD) · [固定版本](https://github.com/bmad-code-org/BMAD-METHOD/tree/e435a22574fe55722841086e5566420178b98df3)
-- Penpot AI Kit 提供原生画布工作流，项目固定使用 v0.5.1 的 `fe4f99e5`，遵循上游 CC BY 4.0 许可。 [Penpot AI Kit 固定版本](https://github.com/penpot/penpot-ai-kit/tree/fe4f99e51c7149512d50cd75f0d55204c2458664)
+- BMAD provides requirements, UX, and project context workflows. This project uses MIT-licensed commit `e435a225`. [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) · [Pinned source](https://github.com/bmad-code-org/BMAD-METHOD/tree/e435a22574fe55722841086e5566420178b98df3)
+- Penpot AI Kit provides the native canvas workflows. This project uses v0.5.1 at commit `fe4f99e5` under CC BY 4.0. [Pinned source](https://github.com/penpot/penpot-ai-kit/tree/fe4f99e51c7149512d50cd75f0d55204c2458664)
 
-上游源码和原始许可随各自的归档保存在本地 `.upstream/`。
+Setup keeps the upstream source and original licenses in `.upstream/`.
