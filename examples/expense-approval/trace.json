@@ -1,0 +1,367 @@
+{
+  "target": {
+    "fileId": "simulated-expense-file",
+    "pageId": "simulated-expense-page"
+  },
+  "boards": {
+    "draft": {
+      "id": "board-draft",
+      "title": "填写报销",
+      "texts": {
+        "status-draft": "草稿",
+        "claim-draft": "EXP-021"
+      }
+    },
+    "manager": {
+      "id": "board-manager",
+      "title": "主管审批 · 新单 ¥3,000",
+      "texts": {
+        "amount-manager": "¥3,000",
+        "claim-manager": "EXP-021",
+        "status-manager": "待主管审批"
+      }
+    },
+    "returned": {
+      "id": "board-returned",
+      "title": "报销退回",
+      "texts": {
+        "status-returned": "缺少发票，请补齐",
+        "claim-returned": "EXP-021"
+      }
+    },
+    "correction": {
+      "id": "board-correction",
+      "title": "补交发票",
+      "texts": {
+        "claim-correction": "EXP-021",
+        "invoice-correction": "发票已补齐"
+      }
+    },
+    "finance": {
+      "id": "board-finance",
+      "title": "财务复核",
+      "texts": {
+        "status-finance": "待财务复核"
+      }
+    },
+    "belowManager": {
+      "id": "board-below-manager",
+      "title": "主管审批 · 新单 ¥2,999",
+      "texts": {
+        "amount-below": "¥2,999"
+      }
+    },
+    "legacyManager": {
+      "id": "board-legacy-manager",
+      "title": "主管审批 · 在途旧单 ¥3,000",
+      "texts": {
+        "amount-legacy": "¥3,000",
+        "policy-legacy": "旧规则 · ¥5,000 起复核",
+        "claim-legacy-manager": "EXP-009"
+      }
+    },
+    "payment": {
+      "id": "board-payment",
+      "title": "出纳付款",
+      "texts": {
+        "status-payment": "待付款"
+      }
+    },
+    "failure": {
+      "id": "board-failure",
+      "title": "付款失败",
+      "texts": {
+        "status-failure": "付款失败，可以重试"
+      }
+    },
+    "paid": {
+      "id": "board-paid",
+      "title": "报销已付款",
+      "texts": {
+        "status-paid": "已付款"
+      }
+    },
+    "queue": {
+      "id": "board-queue",
+      "title": "主管待办",
+      "texts": {
+        "status-queue": "待办列表"
+      }
+    },
+    "forbidden": {
+      "id": "board-forbidden",
+      "title": "无审批权限",
+      "texts": {
+        "status-forbidden": "你无权审批这笔报销"
+      }
+    },
+    "nonTravelManager": {
+      "id": "board-non-travel",
+      "title": "主管审批 · 办公支出 ¥3,200",
+      "texts": {
+        "amount-non-travel": "¥3,200",
+        "category-non-travel": "办公支出"
+      }
+    },
+    "unknownPayment": {
+      "id": "board-payment-unknown",
+      "title": "付款结果未知",
+      "texts": {
+        "status-payment-unknown": "结果待查询，暂不能重试"
+      }
+    },
+    "paymentQuery": {
+      "id": "board-payment-query",
+      "title": "付款结果查询",
+      "texts": {
+        "status-payment-query": "已查到成功回执"
+      }
+    },
+    "legacyReturned": {
+      "id": "board-legacy-returned",
+      "title": "在途旧单 · 退回补票",
+      "texts": {
+        "claim-legacy-returned": "EXP-009",
+        "status-legacy-returned": "缺少发票，请补齐"
+      }
+    },
+    "legacyCorrection": {
+      "id": "board-legacy-correction",
+      "title": "在途旧单 · 补交发票",
+      "texts": {
+        "claim-legacy-correction": "EXP-009",
+        "policy-legacy-correction": "沿用原提交规则"
+      }
+    }
+  },
+  "actions": {
+    "submit": {
+      "id": "click-submit",
+      "from": "draft",
+      "to": "manager"
+    },
+    "returnMissingInvoice": {
+      "id": "click-returnMissingInvoice",
+      "from": "manager",
+      "to": "returned"
+    },
+    "approveToFinance": {
+      "id": "click-approveToFinance",
+      "from": "manager",
+      "to": "finance"
+    },
+    "openCorrection": {
+      "id": "click-openCorrection",
+      "from": "returned",
+      "to": "correction"
+    },
+    "resubmit": {
+      "id": "click-resubmit",
+      "from": "correction",
+      "to": "manager"
+    },
+    "financeApprove": {
+      "id": "click-financeApprove",
+      "from": "finance",
+      "to": "payment"
+    },
+    "approveBelow": {
+      "id": "click-approveBelow",
+      "from": "belowManager",
+      "to": "payment"
+    },
+    "approveLegacy": {
+      "id": "click-approveLegacy",
+      "from": "legacyManager",
+      "to": "payment"
+    },
+    "simulatePaymentFailure": {
+      "id": "click-simulatePaymentFailure",
+      "from": "payment",
+      "to": "failure"
+    },
+    "retryPayment": {
+      "id": "click-retryPayment",
+      "from": "failure",
+      "to": "paid"
+    },
+    "openUnassigned": {
+      "id": "click-openUnassigned",
+      "from": "queue",
+      "to": "forbidden"
+    },
+    "backToQueue": {
+      "id": "click-backToQueue",
+      "from": "forbidden",
+      "to": "queue"
+    },
+    "approveNonTravel": {
+      "id": "click-approveNonTravel",
+      "from": "nonTravelManager",
+      "to": "payment"
+    },
+    "simulateUnknownPayment": {
+      "id": "click-simulateUnknownPayment",
+      "from": "payment",
+      "to": "unknownPayment"
+    },
+    "queryPayment": {
+      "id": "click-queryPayment",
+      "from": "unknownPayment",
+      "to": "paymentQuery"
+    },
+    "openPaidReceipt": {
+      "id": "click-openPaidReceipt",
+      "from": "paymentQuery",
+      "to": "paid"
+    },
+    "returnLegacy": {
+      "id": "click-returnLegacy",
+      "from": "legacyManager",
+      "to": "legacyReturned"
+    },
+    "editLegacy": {
+      "id": "click-editLegacy",
+      "from": "legacyReturned",
+      "to": "legacyCorrection"
+    },
+    "resubmitLegacy": {
+      "id": "click-resubmitLegacy",
+      "from": "legacyCorrection",
+      "to": "legacyManager"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "RETURN-RESUBMIT",
+      "title": "缺票退回后沿原单号重提",
+      "requires": [
+        "R1",
+        "R2"
+      ],
+      "start": "draft",
+      "path": [
+        "submit",
+        "returnMissingInvoice",
+        "openCorrection",
+        "resubmit"
+      ],
+      "end": "manager",
+      "flowId": "flow-draft"
+    },
+    {
+      "id": "NEW-AT-THRESHOLD",
+      "title": "新版差旅恰好 ¥3,000，经过财务",
+      "requires": [
+        "R3"
+      ],
+      "start": "manager",
+      "path": [
+        "approveToFinance",
+        "financeApprove"
+      ],
+      "end": "payment",
+      "flowId": "flow-manager"
+    },
+    {
+      "id": "NEW-BELOW-THRESHOLD",
+      "title": "新版差旅 ¥2,999，直接待付款",
+      "requires": [
+        "R3"
+      ],
+      "start": "belowManager",
+      "path": [
+        "approveBelow"
+      ],
+      "end": "payment",
+      "flowId": "flow-belowManager"
+    },
+    {
+      "id": "LEGACY-IN-FLIGHT",
+      "title": "在途旧单 ¥3,000，按旧规则直接待付款",
+      "requires": [
+        "R4"
+      ],
+      "start": "legacyManager",
+      "path": [
+        "approveLegacy"
+      ],
+      "end": "payment",
+      "flowId": "flow-legacyManager"
+    },
+    {
+      "id": "PAYMENT-RETRY",
+      "title": "付款失败后重试成功",
+      "requires": [
+        "R5"
+      ],
+      "start": "payment",
+      "path": [
+        "simulatePaymentFailure",
+        "retryPayment"
+      ],
+      "end": "paid",
+      "flowId": "flow-payment"
+    },
+    {
+      "id": "UNAUTHORIZED",
+      "title": "非本单主管只能返回待办",
+      "requires": [
+        "R6"
+      ],
+      "start": "queue",
+      "path": [
+        "openUnassigned",
+        "backToQueue"
+      ],
+      "end": "queue",
+      "flowId": "flow-queue"
+    },
+    {
+      "id": "NON-TRAVEL-ABOVE",
+      "title": "办公支出超过门槛，直接待付款",
+      "requires": [
+        "R3"
+      ],
+      "start": "nonTravelManager",
+      "path": [
+        "approveNonTravel"
+      ],
+      "end": "payment",
+      "flowId": "flow-nonTravelManager"
+    },
+    {
+      "id": "PAYMENT-UNKNOWN",
+      "title": "结果未知时查询原付款，核实成功后完成",
+      "requires": [
+        "R5"
+      ],
+      "start": "payment",
+      "path": [
+        "simulateUnknownPayment",
+        "queryPayment",
+        "openPaidReceipt"
+      ],
+      "end": "paid",
+      "flowId": "flow-payment"
+    },
+    {
+      "id": "LEGACY-RETURN-RESUBMIT",
+      "title": "旧单补票重提后沿用原门槛",
+      "requires": [
+        "R2",
+        "R4"
+      ],
+      "start": "legacyManager",
+      "path": [
+        "returnLegacy",
+        "editLegacy",
+        "resubmitLegacy",
+        "approveLegacy"
+      ],
+      "end": "payment",
+      "flowId": "flow-legacyManager"
+    }
+  ],
+  "specRevision": "sha256:15c6ab483f5724dcd5589a3d888e8851e7972d88777dbcd351c0d801ac41d526"
+}

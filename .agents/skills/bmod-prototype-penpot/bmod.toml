@@ -1,0 +1,6 @@
+[bmod]
+code = "prototype-penpot"
+version = "0.1.0"
+update_source = "file:.agents/skills/bmod-prototype-penpot"
+skills = []
+required_skills = ["bmad", "bmad-facilitate", "bmad-agent-pm", "bmad-agent-po", "bmad-ux"]

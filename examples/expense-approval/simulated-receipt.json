@@ -1,0 +1,487 @@
+{
+  "target": {
+    "fileId": "simulated-expense-file",
+    "pageId": "simulated-expense-page"
+  },
+  "boards": {
+    "draft": {
+      "id": "board-draft",
+      "title": "填写报销",
+      "visible": true,
+      "texts": {
+        "status-draft": {
+          "text": "草稿",
+          "visible": true
+        },
+        "claim-draft": {
+          "text": "EXP-021",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-submit",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-manager",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "manager": {
+      "id": "board-manager",
+      "title": "主管审批 · 新单 ¥3,000",
+      "visible": true,
+      "texts": {
+        "amount-manager": {
+          "text": "¥3,000",
+          "visible": true
+        },
+        "claim-manager": {
+          "text": "EXP-021",
+          "visible": true
+        },
+        "status-manager": {
+          "text": "待主管审批",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-returnMissingInvoice",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-returned",
+              "type": "navigate-to"
+            }
+          ]
+        },
+        {
+          "id": "click-approveToFinance",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-finance",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "returned": {
+      "id": "board-returned",
+      "title": "报销退回",
+      "visible": true,
+      "texts": {
+        "status-returned": {
+          "text": "缺少发票，请补齐",
+          "visible": true
+        },
+        "claim-returned": {
+          "text": "EXP-021",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-openCorrection",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-correction",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "correction": {
+      "id": "board-correction",
+      "title": "补交发票",
+      "visible": true,
+      "texts": {
+        "claim-correction": {
+          "text": "EXP-021",
+          "visible": true
+        },
+        "invoice-correction": {
+          "text": "发票已补齐",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-resubmit",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-manager",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "finance": {
+      "id": "board-finance",
+      "title": "财务复核",
+      "visible": true,
+      "texts": {
+        "status-finance": {
+          "text": "待财务复核",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-financeApprove",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-payment",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "belowManager": {
+      "id": "board-below-manager",
+      "title": "主管审批 · 新单 ¥2,999",
+      "visible": true,
+      "texts": {
+        "amount-below": {
+          "text": "¥2,999",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-approveBelow",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-payment",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "legacyManager": {
+      "id": "board-legacy-manager",
+      "title": "主管审批 · 在途旧单 ¥3,000",
+      "visible": true,
+      "texts": {
+        "amount-legacy": {
+          "text": "¥3,000",
+          "visible": true
+        },
+        "policy-legacy": {
+          "text": "旧规则 · ¥5,000 起复核",
+          "visible": true
+        },
+        "claim-legacy-manager": {
+          "text": "EXP-009",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-approveLegacy",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-payment",
+              "type": "navigate-to"
+            }
+          ]
+        },
+        {
+          "id": "click-returnLegacy",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-legacy-returned",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "payment": {
+      "id": "board-payment",
+      "title": "出纳付款",
+      "visible": true,
+      "texts": {
+        "status-payment": {
+          "text": "待付款",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-simulatePaymentFailure",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-failure",
+              "type": "navigate-to"
+            }
+          ]
+        },
+        {
+          "id": "click-simulateUnknownPayment",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-payment-unknown",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "failure": {
+      "id": "board-failure",
+      "title": "付款失败",
+      "visible": true,
+      "texts": {
+        "status-failure": {
+          "text": "付款失败，可以重试",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-retryPayment",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-paid",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "paid": {
+      "id": "board-paid",
+      "title": "报销已付款",
+      "visible": true,
+      "texts": {
+        "status-paid": {
+          "text": "已付款",
+          "visible": true
+        }
+      },
+      "links": []
+    },
+    "queue": {
+      "id": "board-queue",
+      "title": "主管待办",
+      "visible": true,
+      "texts": {
+        "status-queue": {
+          "text": "待办列表",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-openUnassigned",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-forbidden",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "forbidden": {
+      "id": "board-forbidden",
+      "title": "无审批权限",
+      "visible": true,
+      "texts": {
+        "status-forbidden": {
+          "text": "你无权审批这笔报销",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-backToQueue",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-queue",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "nonTravelManager": {
+      "id": "board-non-travel",
+      "title": "主管审批 · 办公支出 ¥3,200",
+      "visible": true,
+      "texts": {
+        "amount-non-travel": {
+          "text": "¥3,200",
+          "visible": true
+        },
+        "category-non-travel": {
+          "text": "办公支出",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-approveNonTravel",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-payment",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "unknownPayment": {
+      "id": "board-payment-unknown",
+      "title": "付款结果未知",
+      "visible": true,
+      "texts": {
+        "status-payment-unknown": {
+          "text": "结果待查询，暂不能重试",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-queryPayment",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-payment-query",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "paymentQuery": {
+      "id": "board-payment-query",
+      "title": "付款结果查询",
+      "visible": true,
+      "texts": {
+        "status-payment-query": {
+          "text": "已查到成功回执",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-openPaidReceipt",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-paid",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "legacyReturned": {
+      "id": "board-legacy-returned",
+      "title": "在途旧单 · 退回补票",
+      "visible": true,
+      "texts": {
+        "claim-legacy-returned": {
+          "text": "EXP-009",
+          "visible": true
+        },
+        "status-legacy-returned": {
+          "text": "缺少发票，请补齐",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-editLegacy",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-legacy-correction",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    },
+    "legacyCorrection": {
+      "id": "board-legacy-correction",
+      "title": "在途旧单 · 补交发票",
+      "visible": true,
+      "texts": {
+        "claim-legacy-correction": {
+          "text": "EXP-009",
+          "visible": true
+        },
+        "policy-legacy-correction": {
+          "text": "沿用原提交规则",
+          "visible": true
+        }
+      },
+      "links": [
+        {
+          "id": "click-resubmitLegacy",
+          "visible": true,
+          "interactions": [
+            {
+              "trigger": "click",
+              "destinationId": "board-legacy-manager",
+              "type": "navigate-to"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "specRevision": "sha256:15c6ab483f5724dcd5589a3d888e8851e7972d88777dbcd351c0d801ac41d526",
+  "flowStarts": {
+    "flow-draft": "board-draft",
+    "flow-manager": "board-manager",
+    "flow-belowManager": "board-below-manager",
+    "flow-legacyManager": "board-legacy-manager",
+    "flow-payment": "board-payment",
+    "flow-queue": "board-queue",
+    "flow-nonTravelManager": "board-non-travel"
+  }
+}

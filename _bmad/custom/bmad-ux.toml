@@ -1,0 +1,2 @@
+[workflow]
+on_complete = "如果当前用户任务包含生成或更新可编辑 Penpot 原型，读取项目的 prototype/handoff.md。按已确认的范围接续原型交接。如果缺少业务决定、目标或写入授权，先说明待完成的动作和原因。"

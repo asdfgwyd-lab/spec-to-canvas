@@ -1,0 +1,8 @@
+.upstream/
+.agents/skills/*
+!.agents/skills/bmod-prototype-penpot/
+_bmad/*
+!_bmad/custom/
+_bmad/custom/config.user.toml
+_bmad/custom/*.user.toml
+_bmad-output/
